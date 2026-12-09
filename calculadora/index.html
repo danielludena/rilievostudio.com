@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de precios · Rilievo Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ECE8CD">
+<meta name="apple-mobile-web-app-title" content="Precios Rilievo">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../assets/logos/rilievo-espiral.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/dongle-bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Paleta Rilievo: beige #ECE8CD · gris #5C5C5C · gris claro #CBCBCB · morado #9F78C1 */
+@font-face{font-family:"Dongle";src:url("../assets/fonts/dongle-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Dongle";src:url("../assets/fonts/dongle-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+/* Respaldo si Dongle no carga: Nunito reducida para que el precio no se salga */
+@font-face{font-family:"Dongle Respaldo";src:url("../assets/fonts/nunito-latin-800-normal.woff2") format("woff2");size-adjust:58%;ascent-override:150%;descent-override:50%;font-display:swap}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Nunito";src:url("../assets/fonts/nunito-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --beige:#ECE8CD;--papel:#FAF8EE;--linea:#D6D1B6;
+  --gris:#5C5C5C;--gris-fuerte:#3F3F3F;--gris-claro:#CBCBCB;
+  --morado:#9F78C1;--morado-fuerte:#7B56A3;--morado-suave:#E7DDF0;
+  --panel:#5C5C5C;--panel-texto:#F5F2E1;--panel-suave:#DCD8C4;--mal:#FFCDBE;
+  --display:"Dongle","Dongle Respaldo",system-ui,sans-serif;
+  --texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--beige);color:var(--gris);font:16px/1.5 var(--texto);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px)}
+::selection{background:var(--morado-suave);color:var(--gris-fuerte)}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 110px;display:grid;gap:12px 40px;grid-template-columns:minmax(0,1fr)}
+header{grid-column:1/-1;margin-bottom:4px}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.marca img{height:46px;width:auto;display:block}
+.etiqueta{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--morado-fuerte);background:var(--morado-suave);padding:4px 10px;border-radius:99px}
+h1,h2{font-family:var(--display);font-weight:700;color:var(--gris-fuerte);margin:0;line-height:.8}
+h1{font-size:clamp(64px,11vw,104px);margin-bottom:12px;text-wrap:balance}
+h1 span{color:var(--morado-fuerte)}
+header p{margin:0;max-width:60ch}
+h2{font-size:44px;margin-bottom:12px}
+.sec{border-top:1px solid var(--linea);padding:18px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:grid;gap:4px;grid-template-rows:1fr auto;align-items:end;font-size:.875rem;font-weight:600;color:var(--gris)}
+input,select,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--papel);color:var(--gris-fuerte);font-weight:400;min-height:44px}
+:focus-visible{outline:3px solid var(--morado-fuerte);outline-offset:2px}
+.hint{font-size:.88rem;margin:10px 0 0;max-width:64ch}
+.lista{display:grid;gap:10px;margin-bottom:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px 10px;padding:12px;border:1px solid var(--linea);border-radius:16px;background:rgba(250,248,238,.55)}
+.item .campos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.check{grid-column:1/-1;display:flex;grid-template-rows:none;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:32px}
+.check input{width:20px;height:20px;accent-color:var(--morado-fuerte);margin:0}
+.rm{align-self:end;height:44px;border:1px solid var(--linea);background:transparent;color:var(--gris);border-radius:12px;cursor:pointer;font-size:1.3rem;line-height:1}
+.rm:hover{background:var(--papel)}
+.add{border:1.5px dashed var(--morado-fuerte);background:transparent;color:var(--morado-fuerte);border-radius:12px;padding:9px 16px;cursor:pointer;font-weight:800}
+.add:hover{background:var(--morado-suave)}
+.total-sus{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--papel);font-size:.92rem}
+.total-sus b{color:var(--gris-fuerte)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.boton{border:0;background:var(--gris);color:var(--panel-texto);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:800}
+.boton:hover{background:var(--gris-fuerte)}
+.link{border:0;background:none;color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px}
+#enlace{margin-top:10px}
+.panel{background:var(--panel);color:var(--panel-texto);border-radius:24px;padding:24px;container-type:inline-size;overflow:hidden}
+.panel small{color:var(--panel-suave);font-weight:600}
+.price{font-family:var(--display);font-size:min(112px,34cqi);white-space:nowrap;overflow:hidden;font-weight:700;line-height:.75;margin:12px 0 16px;color:var(--beige)}
+.rows{display:grid;gap:6px;margin:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.rows dt{color:var(--panel-suave)}
+.rows dd{margin:0;font-weight:800}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:20px 0 12px;background:rgba(255,255,255,.15)}
+.legend{display:grid;gap:6px;font-size:.92rem}
+.legend div{display:flex;gap:8px;align-items:baseline}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
+.legend span{flex:1;color:var(--panel-suave)}
+.obj{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-size:.92rem}
+.obj.bad{color:var(--mal)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);color:var(--panel-texto);z-index:5;box-shadow:0 -8px 24px -16px rgba(0,0,0,.5)}
+.bar span{font-weight:600;color:var(--panel-suave)}
+.bar b{font-family:var(--display);font-size:min(52px,13vw);white-space:nowrap;line-height:.7;color:var(--beige)}
+.aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gris-fuerte);color:var(--beige);padding:10px 16px;border-radius:12px;font-weight:600;z-index:6;max-width:calc(100% - 36px)}
+footer{grid-column:1/-1;font-size:.82rem;color:var(--gris);opacity:.8;padding-top:8px}
+@media (min-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr) 360px;padding-bottom:48px;padding-top:32px}
+  aside{position:sticky;top:24px;align-self:start}
+  .bar{display:none}
+  .aviso{bottom:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="marca">
+      <img src="../assets/logos/rilievo-logo.svg" alt="Rilievo Studio" width="141" height="46">
+      <span class="etiqueta">Uso interno</span>
+    </div>
+    <h1>¿Cuánto cobrar por <span>esta pieza?</span></h1>
+    <p>Llena los datos de la pieza y ajusta tus costos. Todo se guarda en este navegador; para pasar tus ajustes a otro dispositivo usa el enlace del final.</p>
+  </header>
+
+  <main>
+    <section class="sec">
+      <h2>Material</h2>
+      <div class="grid">
+        <label>Precio del rollo ($)<input id="rollo" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Peso del rollo (g)<input id="gRollo" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Peso de la pieza con soportes (g)<input id="peso" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Tiempo y luz</h2>
+      <div class="grid">
+        <label>Horas de impresión<input id="h" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Minutos extra<input id="m" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Consumo de la impresora (W)<input id="w" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Tarifa de luz ($ por kWh)<input id="kwh" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <p class="hint">La Bambu Lab A1 consume unos 95 W. Revisa tu planilla eléctrica para poner la tarifa real.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Desgaste de la impresora</h2>
+      <div class="lista" id="parts"></div>
+      <button type="button" class="add" id="addPart">+ Agregar repuesto</button>
+      <p class="hint">Cada repuesto cuesta su precio dividido entre las horas que dura; esa fracción se suma a cada impresión según sus horas.</p>
+      <div class="grid" style="margin-top:14px">
+        <label>Precio de la impresora ($)<input id="maq" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Vida útil esperada (h)<input id="maqh" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <p class="hint">Opcional: pon 0 en el precio si no quieres amortizar la máquina.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Suscripciones y herramientas</h2>
+      <div class="lista" id="subs"></div>
+      <button type="button" class="add" id="addSub">+ Agregar suscripción</button>
+      <p class="hint">Lo que pagas al mes se reparte entre las piezas que usan esa herramienta: en «Piezas al mes» pon cuántas piezas haces al mes con ella. Si esta pieza no la necesitó (por ejemplo, no la modelaste con Meshy), desmarca la casilla. Si es un plan anual, pon el precio del año y elige «Al año».</p>
+      <div class="total-sus" id="subTotal"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Otros costos</h2>
+      <div class="grid">
+        <label>Reserva por impresiones fallidas (%)<input id="fallo" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Empaque ($)<input id="empaque" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Tu tiempo de postproceso (min)<input id="min" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Tu hora de trabajo ($)<input id="tarifa" type="number" min="0" step="any" inputmode="decimal"></label>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Tu ganancia</h2>
+      <div class="grid">
+        <label>Ganancia sobre el costo (%)<input id="margen" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>Redondear el precio
+          <select id="redondeo"><option value="0">Sin redondear</option><option value="0.5">Al siguiente $0,50</option><option value="1">Al siguiente $1</option></select>
+        </label>
+        <label>Precio que quieres probar ($)<input id="objetivo" type="number" min="0" step="any" inputmode="decimal" placeholder="Opcional"></label>
+      </div>
+      <p class="hint">100 % de ganancia significa cobrar el doble de lo que te cuesta. Si escribes un precio propio, verás cuánto ganarías con él.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Tus ajustes</h2>
+      <div class="acciones">
+        <button type="button" class="boton" id="share">Copiar enlace con mis ajustes</button>
+        <button type="button" class="link" id="reset">Restablecer valores</button>
+      </div>
+      <input id="enlace" type="text" readonly hidden aria-label="Enlace con tus ajustes">
+      <p class="hint">Abre ese enlace en tu celular u otra computadora y la calculadora carga tus mismos costos y suscripciones.</p>
+    </section>
+  </main>
+
+  <aside>
+    <div class="panel" aria-live="polite">
+      <small>Precio sugerido</small>
+      <div class="price" id="precio">$0,00</div>
+      <dl class="rows">
+        <div><dt>Costo total</dt><dd id="costo">$0,00</dd></div>
+        <div><dt>Ganancia</dt><dd id="gan">$0,00</dd></div>
+        <div><dt>Margen sobre el precio</dt><dd id="mr">0 %</dd></div>
+        <div><dt>Ganancia por hora de impresión</dt><dd id="gh">$0,00</dd></div>
+      </dl>
+      <div class="stack" id="stack"></div>
+      <div class="legend" id="legend"></div>
+      <div class="obj" id="obj" hidden></div>
+    </div>
+  </aside>
+
+  <footer>Rilievo Studio · calculadora de precios</footer>
+</div>
+<div class="bar"><span>Precio sugerido</span><b id="barPrecio">$0,00</b></div>
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const IDS=['rollo','gRollo','peso','h','m','w','kwh','fallo','empaque','min','tarifa','margen','redondeo','objetivo','maq','maqh'];
+const DEF={rollo:22,gRollo:1000,peso:40,h:3,m:0,w:95,kwh:0.10,fallo:10,empaque:0.5,min:15,tarifa:3,margen:100,redondeo:'0.5',objetivo:'',maq:400,maqh:4000};
+const PARTS=()=>[{n:'Boquilla',c:15,h:500},{n:'Placa de impresión',c:30,h:1500},{n:'Correas y mantenimiento',c:25,h:2000}];
+const SUBS=()=>[{n:'Claude Pro',c:20,ciclo:'mes',pz:20,on:true},{n:'Meshy Pro',c:20,ciclo:'mes',pz:8,on:true}];
+const KEY='rilievo-calculadora-3d';
+let parts=PARTS(),subs=SUBS();
+const fmt=new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'});
+const money=v=>fmt.format(v);
+const n=id=>{const v=parseFloat($(id).value);return v>0?v:0};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const cleanP=a=>Array.isArray(a)?a.map(x=>({n:String(x.n||''),c:+x.c||0,h:+x.h||0})):null;
+const cleanS=a=>Array.isArray(a)?a.map(x=>({n:String(x.n||''),c:+x.c||0,ciclo:x.ciclo==='ano'?'ano':'mes',pz:+x.pz||0,on:x.on!==false})):null;
+
+function setVals(v){IDS.forEach(id=>{$(id).value=v[id]??DEF[id]})}
+function state(){const v={};IDS.forEach(id=>v[id]=$(id).value);return{v,p:parts,s:subs}}
+function apply(o){
+  setVals(o&&o.v?o.v:DEF);
+  parts=cleanP(o&&o.p)||PARTS();
+  subs=cleanS(o&&o.s)||SUBS();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+function load(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  apply(saved);
+}
+
+/* Enlace para pasar los ajustes entre dispositivos */
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}
+let avisoT;
+function avisar(t){const a=$('aviso');a.textContent=t;a.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(()=>a.hidden=true,2600)}
+
+function renderParts(){
+  $('parts').innerHTML=parts.map(p=>
+    '<div class="item" data-list="p">'+
+      '<label>Repuesto<input data-k="n" value="'+esc(p.n)+'" placeholder="Nombre"></label>'+
+      '<button type="button" class="rm" aria-label="Quitar repuesto">×</button>'+
+      '<div class="campos">'+
+        '<label>Costo ($)<input data-k="c" type="number" min="0" step="any" inputmode="decimal" value="'+p.c+'"></label>'+
+        '<label>Dura (horas)<input data-k="h" type="number" min="0" step="any" inputmode="decimal" value="'+p.h+'"></label>'+
+      '</div>'+
+    '</div>').join('');
+}
+function renderSubs(){
+  $('subs').innerHTML=subs.map(s=>
+    '<div class="item" data-list="s">'+
+      '<label>Suscripción<input data-k="n" value="'+esc(s.n)+'" placeholder="Nombre"></label>'+
+      '<button type="button" class="rm" aria-label="Quitar suscripción">×</button>'+
+      '<div class="campos">'+
+        '<label>Precio ($)<input data-k="c" type="number" min="0" step="any" inputmode="decimal" value="'+s.c+'"></label>'+
+        '<label>Se paga<select data-k="ciclo"><option value="mes"'+(s.ciclo==='mes'?' selected':'')+'>Al mes</option><option value="ano"'+(s.ciclo==='ano'?' selected':'')+'>Al año</option></select></label>'+
+        '<label>Piezas al mes<input data-k="pz" type="number" min="0" step="1" inputmode="numeric" value="'+s.pz+'"></label>'+
+      '</div>'+
+      '<label class="check"><input type="checkbox" data-k="on"'+(s.on?' checked':'')+'>Cobrarla en esta pieza</label>'+
+    '</div>').join('');
+}
+
+const mensual=s=>s.c>0?(s.ciclo==='ano'?s.c/12:s.c):0;
+
+function update(){
+  const hrs=n('h')+n('m')/60;
+  const fil=n('gRollo')?n('peso')/n('gRollo')*n('rollo'):0;
+  const luz=n('w')/1000*hrs*n('kwh');
+  const rate=parts.reduce((t,p)=>t+(p.h>0&&p.c>0?p.c/p.h:0),0)+(n('maqh')?n('maq')/n('maqh'):0);
+  const des=rate*hrs;
+  const fal=(fil+luz+des)*n('fallo')/100;
+  const sus=subs.reduce((t,s)=>t+(s.on&&s.pz>0?mensual(s)/s.pz:0),0);
+  const otr=n('empaque')+n('min')/60*n('tarifa');
+  const costo=fil+luz+des+fal+sus+otr;
+  const bruto=costo*(1+n('margen')/100);
+  const step=parseFloat($('redondeo').value)||0;
+  const precio=step?Math.ceil(bruto/step-1e-9)*step:bruto;
+  const gan=precio-costo;
+  const mr=precio>0?gan/precio*100:0;
+  $('precio').textContent=money(precio);
+  $('barPrecio').textContent=money(precio);
+  $('costo').textContent=money(costo);
+  $('gan').textContent=money(gan);
+  $('mr').textContent=mr.toFixed(0)+' %';
+  $('gh').textContent=hrs>0?money(gan/hrs):'—';
+
+  const totalMes=subs.reduce((t,s)=>t+mensual(s),0);
+  $('subTotal').innerHTML=subs.length
+    ?'Pagas <b>'+money(totalMes)+'</b> al mes en suscripciones. A esta pieza le tocan <b>'+money(sus)+'</b>.'
+    :'No tienes suscripciones agregadas.';
+
+  const seg=[['Filamento',fil,'#C4A4E2'],['Luz',luz,'#E8CF6E'],['Desgaste',des,'#8CC4B4'],['Reserva por fallos',fal,'#E89C86'],['Suscripciones',sus,'#ECE8CD'],['Empaque y tu tiempo',otr,'#A9A9A9']];
+  $('stack').innerHTML=seg.map(s=>'<div style="width:'+(costo>0?s[1]/costo*100:0)+'%;background:'+s[2]+'"></div>').join('');
+  $('legend').innerHTML=seg.map(s=>'<div><i style="background:'+s[2]+'"></i><span>'+s[0]+'</span><b>'+money(s[1])+'</b></div>').join('');
+
+  const obj=n('objetivo'),o=$('obj');
+  if(obj>0){
+    const g=obj-costo;
+    o.hidden=false;o.className='obj'+(g<0?' bad':'');
+    o.textContent=g<0
+      ?'Con '+money(obj)+' pierdes '+money(-g)+' por pieza.'
+      :'Con '+money(obj)+' ganas '+money(g)+' por pieza, un margen de '+(g/obj*100).toFixed(0)+' % sobre el precio.';
+  }else{o.hidden=true}
+  ajustar();
+  save();
+}
+
+/* Achica el precio si no entra en el recuadro (precios largos o fuente de respaldo) */
+function ajustar(){
+  const el=$('precio');el.style.fontSize='';
+  let t=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth+1&&t>28){t-=2;el.style.fontSize=t+'px'}
+}
+addEventListener('resize',ajustar);
+if(document.fonts)document.fonts.ready.then(ajustar);
+
+function onEdit(e){
+  const t=e.target,row=t.closest('.item');
+  if(row&&t.dataset.k){
+    const list=row.dataset.list==='p'?parts:subs;
+    const i=[...row.parentNode.children].indexOf(row);
+    const k=t.dataset.k;
+    list[i][k]=t.type==='checkbox'?t.checked:(t.type==='number'?(parseFloat(t.value)||0):t.value);
+  }
+  update();
+}
+document.addEventListener('input',onEdit);
+document.addEventListener('change',onEdit);
+document.addEventListener('click',e=>{
+  if(!e.target.classList.contains('rm'))return;
+  const row=e.target.closest('.item');
+  const i=[...row.parentNode.children].indexOf(row);
+  if(row.dataset.list==='p'){parts.splice(i,1);renderParts()}else{subs.splice(i,1);renderSubs()}
+  update();
+});
+$('addPart').addEventListener('click',()=>{
+  parts.push({n:'',c:0,h:1000});renderParts();update();
+  $('parts').lastElementChild.querySelector('input').focus();
+});
+$('addSub').addEventListener('click',()=>{
+  subs.push({n:'',c:0,ciclo:'mes',pz:10,on:true});renderSubs();update();
+  $('subs').lastElementChild.querySelector('input').focus();
+});
+$('reset').addEventListener('click',()=>{
+  apply(null);renderParts();renderSubs();update();avisar('Valores restablecidos');
+});
+$('share').addEventListener('click',async()=>{
+  const url=location.href.split('#')[0]+'#a='+enc(state());
+  try{await navigator.clipboard.writeText(url);avisar('Enlace copiado');$('enlace').hidden=true}
+  catch(e){const f=$('enlace');f.value=url;f.hidden=false;f.focus();f.select();avisar('Copia el enlace de abajo')}
+});
+
+load();
+if(location.hash.startsWith('#a=')){
+  try{apply(dec(location.hash.slice(3)));setTimeout(()=>avisar('Ajustes cargados'),300)}
+  catch(e){setTimeout(()=>avisar('El enlace de ajustes no es válido'),300)}
+  history.replaceState(null,'',location.pathname+location.search);
+}
+renderParts();renderSubs();update();
+</script>
+</body>
+</html>
