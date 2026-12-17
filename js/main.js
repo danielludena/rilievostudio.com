@@ -5,7 +5,7 @@
   "use strict";
 
   // ---- Datos de contacto (cámbialos aquí si algún día cambian) ----
-  var WHATSAPP = "593968665914";
+  var WHATSAPP = "593962569028";
   var INSTAGRAM = "https://instagram.com/rilievostudioec";
 
   var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
