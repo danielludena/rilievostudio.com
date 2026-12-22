@@ -152,17 +152,16 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
 .hacemos { background: var(--beige-papel); padding: clamp(56px, 6vw, 88px) 0; }
 .hacemos__fila { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .hacemos h2, #pedir h2 { font-size: clamp(60px, 5.4vw, 84px); }
-.servicios { list-style: none; margin: 0; padding: 0; display: flex; border-block: 1px solid var(--linea); }
-.servicios li { flex: 1 1 auto; }
-.servicios li + li { border-left: 1px solid var(--linea); }
-.servicios a { display: flex; align-items: center; justify-content: center; min-height: 84px; padding: 0 18px; text-decoration: none; color: var(--gris-fuerte); font-family: var(--display); font-size: clamp(38px, 3.2vw, 46px); line-height: 1; white-space: nowrap; }
-.servicios span { position: relative; padding-top: 6px; transition: transform .4s var(--salida), color .25s; }
-.servicios span::before, .servicios span::after { content: ""; position: absolute; inset: 2px -14px; border: 1px solid var(--morado); border-radius: 50%; opacity: 0; transform: scale(.9); transition: transform .6s var(--salida), opacity .25s; pointer-events: none; }
-@media (hover: hover) {
-  .servicios a:hover span { transform: skewX(-10deg); color: var(--morado-fuerte); }
-  .servicios a:hover span::before { opacity: 1; transform: rotate(-4deg); }
-  .servicios a:hover span::after { opacity: 1; transform: rotate(4deg); }
-}
+.servicios { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.servicios li { display: flex; align-items: center; }
+.servicios li + li { flex: 1 1 auto; }
+/* entre palabra y palabra, una pieza por capas como la de la portada, cada vez un poco más girada */
+.servicios li + li::before { content: ""; flex: 1; min-width: 56px; height: 84px; background: url("../assets/capas/capas-1.svg") center / contain no-repeat; }
+.servicios li:nth-child(3)::before { background-image: url("../assets/capas/capas-2.svg"); }
+.servicios li:nth-child(4)::before { background-image: url("../assets/capas/capas-3.svg"); }
+.servicios li:nth-child(5)::before { background-image: url("../assets/capas/capas-4.svg"); }
+.servicios a { padding: 18px 0 12px; text-decoration: none; color: var(--gris-fuerte); font-family: var(--display); font-size: clamp(38px, 3.4vw, 48px); line-height: 1; white-space: nowrap; transition: color .2s; }
+.servicios a:hover, .servicios a:active { color: var(--morado-fuerte); }
 
 /* ---------- Cómo pedir: tres frases unidas por flechas ---------- */
 .camino { list-style: none; margin: 34px 0 clamp(52px, 6vw, 84px); padding: 0; display: flex; align-items: center; font-family: var(--display); font-size: clamp(42px, 3.9vw, 56px); line-height: 1; color: var(--gris-fuerte); }
@@ -201,12 +200,12 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
 textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
 #ciudad-otra { margin-top: 2px; }
 .chat { display: flex; flex-direction: column; background: var(--beige-papel); border: 1.5px solid var(--linea); border-radius: var(--radio-lg); overflow: hidden; }
-.chat__titulo { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 18px; background: #fff; border-bottom: 1.5px solid var(--linea); color: var(--gris-fuerte); font-weight: 800; line-height: 1.25; }
+.chat__titulo { display: flex; align-items: center; gap: 12px; margin: 0; padding: 16px 24px; background: #fff; border-bottom: 1.5px solid var(--linea); color: var(--gris-fuerte); font-weight: 800; line-height: 1.25; }
 .chat__titulo small { display: block; font-weight: 400; font-size: 14px; }
-.chat__cuerpo { flex: 1; padding: 24px 18px 28px 44px; min-height: 190px; }
-.chat__globo { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.5; color: #1F2B1F; background: #DCF5DC; border-radius: 16px 4px 16px 16px; padding: 14px 16px; }
-.chat .boton { width: calc(100% - 36px); margin: 0 18px; }
-.aviso { margin: 12px 18px 18px; font-size: 14px; color: var(--gris-fuerte); text-align: center; }
+.chat__cuerpo { flex: 1; display: flex; padding: 24px; }
+.chat__globo { flex: 1; min-width: 0; align-content: center; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.65; color: #1F2B1F; background: #DCF5DC; border-radius: 18px; padding: 22px 20px; }
+.chat .boton { width: auto; margin: 0 24px; }
+.aviso { margin: 14px 24px 20px; font-size: 14px; color: var(--gris-fuerte); text-align: center; }
 
 /* ---------- Preguntas ---------- */
 .preguntas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
@@ -256,7 +255,7 @@ textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
 /* ---------- Pantallas medianas y celulares ---------- */
 @media (max-width: 1020px) {
   .pedido, .preguntas, .titular { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .servicios { flex-wrap: wrap; justify-content: center; }
+  .servicios a { font-size: 34px; }
   .camino { font-size: 34px; }
   .camino li + li::before { margin-left: 14px; }
   .camino li + li::after { margin-right: 14px; }
@@ -280,12 +279,12 @@ textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
   .menu a + a { border-top: 1px solid rgba(155,140,165,.4); }
   .menu .menu__cotizar { margin-top: 10px; min-height: 54px; border: 1.5px solid currentColor; }
   .hacemos__fila { flex-direction: column; align-items: stretch; gap: 28px; }
-  .servicios { display: grid; grid-template-columns: 1fr 1fr; }
-  .servicios li + li { border-left: 0; }
-  .servicios li:nth-child(even) { border-left: 1px solid var(--linea); }
-  .servicios li:nth-child(n+3) { border-top: 1px solid var(--linea); }
+  .servicios { display: grid; grid-template-columns: 1fr 60px 1fr; row-gap: 14px; justify-items: center; }
+  .servicios li + li::before { display: none; }
+  .servicios li:nth-child(even) { display: contents; }
+  .servicios li:nth-child(even)::before { display: block; width: 60px; min-width: 0; height: 72px; }
   .servicios li:last-child { grid-column: 1 / -1; }
-  .servicios a { min-height: 64px; font-size: 36px; }
+  .servicios a { font-size: 38px; }
   .camino { flex-direction: column; align-items: flex-start; font-size: 42px; }
   .camino li + li { flex-direction: column; align-items: flex-start; }
   .camino li + li::before { flex: none; width: 2px; min-width: 0; height: 34px; margin: 4px 0 0 18px; }
@@ -306,7 +305,9 @@ textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
   .encabezado:not(.con-fondo):has(.abierto) { --barra: var(--morado-fuerte); --tinta: var(--beige-papel); }
 
   .campo--fila { grid-template-columns: 1fr; }
-  .chat__cuerpo { padding-left: 28px; min-height: 0; }
+  .chat__cuerpo, .chat__globo { padding: 20px; }
+  .chat__titulo { padding-inline: 20px; }
+  .chat .boton { margin-inline: 20px; }
   .cierre .espiral { width: 150vw; right: -75vw; }
   .cierre .boton { width: 100%; }
   .pie { padding-bottom: 96px; }

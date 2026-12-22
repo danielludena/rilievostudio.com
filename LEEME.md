@@ -11,6 +11,7 @@ js/main.js            → menú, enlaces y formulario de WhatsApp
 js/capas.js           → animación de la portada (la pieza por capas y el espiral del logo)
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
+assets/capas/         → separadores por capas de "Lo que hacemos"
 assets/og-imagen.png  → imagen que aparece al compartir el link por WhatsApp/Facebook
 CNAME                 → tu dominio para GitHub Pages
 ```
