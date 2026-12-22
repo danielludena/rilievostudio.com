@@ -87,6 +87,14 @@
   });
   actualizar();
 
+  // "Lo que hacemos": al tocar una opción se llega al formulario con esa opción ya marcada
+  document.querySelectorAll("[data-tipo]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      form.querySelector('[name="tipo"][value="' + a.dataset.tipo + '"]').checked = true;
+      actualizar();
+    });
+  });
+
   // El botón flotante de WhatsApp se esconde cuando ya hay otro botón de WhatsApp en pantalla
   var flotante = document.querySelector(".wa-flotante");
   if ("IntersectionObserver" in window && flotante) {

@@ -49,7 +49,7 @@ y entra a http://localhost:8000
 ## Cambiar textos frecuentes
 
 - Tiempo de entrega ("5 a 12 días"): está en la portada, en la cinta y en la descripción al inicio de `index.html`.
-- Lo que hacemos: cada servicio es un `<li>` dentro de `<ul class="servicios">` en `index.html`.
+- Lo que hacemos: cada opción es un `<li>` en `<ul class="servicios">` de `index.html`. Su `data-tipo` debe ser igual al `value` de la opción del formulario ("¿Qué quieres crear?"), para que llegue ya marcada.
 
 > La carpeta `_version-anterior/` guarda la página de antes del rediseño (dic 2026). No hace falta subirla a GitHub.
 
