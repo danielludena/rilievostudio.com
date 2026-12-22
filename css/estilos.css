@@ -146,8 +146,10 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
 /* ---------- Secciones ---------- */
 .seccion { background: var(--beige-papel); padding: clamp(72px, 9vw, 136px) 0; }
 
+.seccion--crema { background: var(--beige); }
+
 /* ---------- Lo que hacemos: franja corta ---------- */
-.hacemos { background: var(--beige-papel); padding: clamp(56px, 6vw, 88px) 0 0; }
+.hacemos { background: var(--beige-papel); padding: clamp(56px, 6vw, 88px) 0; }
 .hacemos__fila { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .hacemos h2, #pedir h2 { font-size: clamp(60px, 5.4vw, 84px); }
 .servicios { list-style: none; margin: 0; padding: 0; display: flex; border-block: 1px solid var(--linea); }
@@ -170,8 +172,8 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
 .camino li + li::after { content: ""; order: -1; flex: none; width: 13px; height: 13px; margin: -8px 24px 0 -13px; border: solid var(--morado-fuerte); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 
 /* ---------- Pedido ---------- */
-.pedido { scroll-margin-top: 28px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 32px 64px; align-items: start; }
-.formulario { display: grid; gap: 30px; }
+.pedido { scroll-margin-top: 28px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 32px 64px; align-items: stretch; }
+.formulario { display: grid; gap: 30px; align-content: start; }
 .campo { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
 .campo--fila { grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
 .campo legend, .campo label[for] { font-weight: 800; font-size: 15px; color: var(--gris-fuerte); padding: 0; margin-bottom: 10px; }
@@ -186,7 +188,7 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
   transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, transform 160ms var(--salida);
 }
 .opcion:hover span { border-color: var(--morado); }
-.opcion input:checked + span { background: var(--morado-suave); border-color: var(--morado-fuerte); color: var(--gris-fuerte); font-weight: 800; }
+.opcion input:checked + span { border-color: var(--morado-fuerte); box-shadow: inset 0 0 0 1px var(--morado-fuerte); color: var(--morado-fuerte); font-weight: 800; }
 .opcion input:focus-visible + span { outline: 3px solid var(--morado-fuerte); outline-offset: 2px; }
 .opcion:active span { transform: scale(.97); }
 .entrada {
@@ -198,10 +200,10 @@ h3 { font-size: clamp(42px, 3.4vw, 52px); line-height: .7; }
 .entrada::placeholder { color: #74746F; }
 textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
 #ciudad-otra { margin-top: 2px; }
-.chat { background: #F1EDE4; border-radius: var(--radio-lg); overflow: hidden; box-shadow: var(--sombra); position: sticky; top: 100px; }
-.chat__titulo { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 18px; background: #0F5F2E; color: #fff; font-weight: 800; line-height: 1.25; }
+.chat { display: flex; flex-direction: column; background: var(--beige-papel); border: 1.5px solid var(--linea); border-radius: var(--radio-lg); overflow: hidden; }
+.chat__titulo { display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 18px; background: #fff; border-bottom: 1.5px solid var(--linea); color: var(--gris-fuerte); font-weight: 800; line-height: 1.25; }
 .chat__titulo small { display: block; font-weight: 400; font-size: 14px; }
-.chat__cuerpo { padding: 24px 18px 28px 44px; min-height: 190px; }
+.chat__cuerpo { flex: 1; padding: 24px 18px 28px 44px; min-height: 190px; }
 .chat__globo { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.5; color: #1F2B1F; background: #DCF5DC; border-radius: 16px 4px 16px 16px; padding: 14px 16px; }
 .chat .boton { width: calc(100% - 36px); margin: 0 18px; }
 .aviso { margin: 12px 18px 18px; font-size: 14px; color: var(--gris-fuerte); text-align: center; }
@@ -254,7 +256,6 @@ textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
 /* ---------- Pantallas medianas y celulares ---------- */
 @media (max-width: 1020px) {
   .pedido, .preguntas, .titular { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .chat { position: static; }
   .servicios { flex-wrap: wrap; justify-content: center; }
   .camino { font-size: 34px; }
   .camino li + li::before { margin-left: 14px; }
@@ -305,7 +306,6 @@ textarea.entrada { resize: vertical; min-height: 96px; line-height: 1.5; }
   .encabezado:not(.con-fondo):has(.abierto) { --barra: var(--morado-fuerte); --tinta: var(--beige-papel); }
 
   .campo--fila { grid-template-columns: 1fr; }
-  .chat { margin-inline: -8px; }
   .chat__cuerpo { padding-left: 28px; min-height: 0; }
   .cierre .espiral { width: 150vw; right: -75vw; }
   .cierre .boton { width: 100%; }
