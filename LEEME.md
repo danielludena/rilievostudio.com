@@ -7,12 +7,12 @@ Web estática (HTML, CSS y JavaScript, sin servidor ni base de datos). Funciona 
 ```
 index.html            → toda la página
 css/estilos.css       → colores, tipografías y diseño
-js/galeria.js         → LISTA DE PIEZAS de la galería (lo único que tocarás seguido)
-js/main.js            → menú, galería y formulario de WhatsApp
-js/relieve.js         → animación de la portada y del proceso (la pieza se construye capa por capa)
-js/capas.js           → datos de relieve de esas figuras (no se edita a mano)
-fotos/                → aquí van las fotos de tus piezas
-fotos/recortes/       → figuras sin fondo que usa la animación
+js/main.js            → menú y formulario de WhatsApp
+js/escena3d.js        → dibujo 3D: materiales, luces y cámara
+js/animaciones.js     → qué hace cada figura (tiempos, giros y scroll)
+assets/3d/            → figuras 3D (.js) y su imagen fija de respaldo (.webp)
+assets/vendor/        → three.js 0.170, la librería 3D (licencia MIT)
+herramientas/modelos.py → programa que esculpe las figuras y genera assets/3d/*.js
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
 assets/og-imagen.png  → imagen que aparece al compartir el link por WhatsApp/Facebook
@@ -49,23 +49,15 @@ y entra a http://localhost:8000
 
 > Si tu dominio no es `rilievostudio.com`, cámbialo en el archivo `CNAME` y en las etiquetas `canonical`, `og:image`, `og:url` y el bloque `ld+json` al inicio de `index.html` (busca "rilievostudio.com").
 
-## Agregar fotos a la galería
+## Figuras 3D
 
-1. Guarda la foto en `fotos/` con un nombre sin espacios ni tildes, por ejemplo `perrito-max.webp`.
-   - Lo ideal: vertical 4:5 (1080 × 1350), fondo limpio y menos de 300 KB. Puedes comprimirla y pasarla a WebP en https://squoosh.app
-   - Opcional: una versión pequeña de 640 × 800 (`perrito-max-640.webp`) para que cargue más rápido en celulares.
-2. Abre `js/galeria.js` y agrega una línea:
+La página no usa fotos: el perrito, el astronauta y el cactus son modelos 3D originales que se dibujan en vivo.
 
-```js
-{ foto: "fotos/perrito-max.webp", mini: "fotos/perrito-max-640.webp", nombre: "Max", detalle: "recuerdo de mascota", precio: "$25",
-  alt: "Figura de un perrito café sentado sobre una base con su nombre" },
-```
+- Colores y formas: `herramientas/modelos.py`. Después de cambiarlo, ejecuta `python3 herramientas/modelos.py assets/3d`.
+- Duración y giro de cada animación: `ESCENAS` en `js/animaciones.js`.
+- Si el equipo no puede mostrar 3D, aparece la imagen `.webp` de la misma figura.
 
-- `detalle` y `precio` son opcionales.
-- `grande: true` hace que la pieza ocupe el espacio grande de la galería (solo una a la vez).
-- `alt` describe la foto para personas que usan lectores de pantalla.
-
-3. Sube los cambios a GitHub. En uno o dos minutos la foto aparece en la web.
+> `fotos/` y `js/galeria.js` quedaron de la versión anterior y la página ya no los usa.
 
 > La carpeta `_version-anterior/` guarda la página de antes del rediseño (dic 2026). No hace falta subirla a GitHub.
 

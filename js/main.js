@@ -12,33 +12,6 @@
     return "https://wa.me/" + WHATSAPP + (texto ? "?text=" + encodeURIComponent(texto) : "");
   }
 
-  // ---- Galería: una tarjeta por cada línea de js/galeria.js ----
-  var galeria = document.getElementById("galeria");
-  function crear(etiqueta, clase, texto) {
-    var el = document.createElement(etiqueta);
-    if (clase) el.className = clase;
-    if (texto) el.textContent = texto;
-    return el;
-  }
-  window.GALERIA.forEach(function (p) {
-    var a = crear("a", "pieza" + (p.grande ? " pieza--grande" : ""));
-    a.setAttribute("data-wa", "¡Hola, Rilievo Studio! Vi en su página la pieza \"" + p.nombre + "\" y quiero algo parecido.");
-    var img = crear("img");
-    img.loading = "lazy"; img.width = 1080; img.height = 1350; img.alt = p.alt;
-    if (p.mini) {
-      img.sizes = p.grande ? "(max-width: 760px) 94vw, 600px" : "(max-width: 760px) 46vw, 290px";
-      img.srcset = p.mini + " 640w, " + p.foto + " 1080w";
-    }
-    img.src = p.foto;
-    var pie = crear("span", "pieza__pie");
-    var nombre = crear("span", "pieza__nombre", p.nombre);
-    if (p.detalle) nombre.appendChild(crear("small", "", p.detalle));
-    pie.appendChild(nombre);
-    if (p.precio) pie.appendChild(crear("b", "", p.precio));
-    a.append(img, pie, crear("span", "pieza__pedir", "Quiero algo así"));
-    galeria.appendChild(a);
-  });
-
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.href = enlaceWhatsApp(a.getAttribute("data-wa"));
     a.target = "_blank";
@@ -55,7 +28,7 @@
   var menu = document.getElementById("menu");
   var botonMenu = document.querySelector(".menu-boton");
   var portada = document.querySelector(".portada");
-  function alBajar() { encabezado.classList.toggle("sobre-claro", window.scrollY > portada.offsetHeight - 40); }
+  function alBajar() { encabezado.classList.toggle("sobre-claro", window.scrollY > portada.offsetHeight - window.innerHeight + 24); }
   window.addEventListener("scroll", alBajar, { passive: true });
   alBajar();
 
@@ -122,7 +95,7 @@
       flotante.classList.toggle("oculto", tapan.size > 0);
     }, { threshold: 0.2 });
     vigilar.observe(form);
-    vigilar.observe(document.querySelector(".portada .acciones"));
+    vigilar.observe(document.querySelector(".portada .boton"));
     vigilar.observe(document.querySelector(".cierre .boton"));
   }
 
