@@ -9,7 +9,10 @@ index.html            → toda la página
 css/estilos.css       → colores, tipografías y diseño
 js/galeria.js         → LISTA DE PIEZAS de la galería (lo único que tocarás seguido)
 js/main.js            → menú, galería y formulario de WhatsApp
+js/relieve.js         → animación de la portada y del proceso (la pieza se construye capa por capa)
+js/capas.js           → datos de relieve de esas figuras (no se edita a mano)
 fotos/                → aquí van las fotos de tus piezas
+fotos/recortes/       → figuras sin fondo que usa la animación
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
 assets/og-imagen.png  → imagen que aparece al compartir el link por WhatsApp/Facebook
@@ -69,7 +72,7 @@ y entra a http://localhost:8000
 ## Cambiar datos de contacto
 
 - Número de WhatsApp e Instagram: al inicio de `js/main.js` (`WHATSAPP` e `INSTAGRAM`).
-- El texto visible del número en el pie de página está en `index.html` (busca "096 866 5914").
+- El texto visible del número en el pie de página está en `index.html` (busca "096 256 9028").
 - Los mensajes que se escriben solos al tocar cada botón de WhatsApp están en los atributos `data-wa="..."` de `index.html`.
 
 ## Licencias de tipografías
