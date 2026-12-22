@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>José y Teresa</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Invitación digital de boda de muestra, por Rilievo Studio.">
+<meta property="og:title" content="José y Teresa · Nos casamos">
+<meta property="og:description" content="Toca para abrir la invitación.">
+<meta property="og:image" content="https://rilievostudio.com/invitaciones/img/compartir.jpg">
+<link rel="icon" href="../../assets/logos/rilievo-espiral.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&family=Pinyon+Script&display=swap">
+<style>
+:root{color-scheme:light;--rosa:#f9dde4;--magenta:#a51a55;--verde:#1d463a;--tinta:#3b1329;--blanco:#fffafb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--rosa);color:var(--tinta);font:17px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+body.cerrado{overflow:hidden}
+h1,h2,h3,p{margin:0}
+h1,.firma{font-family:"Pinyon Script",cursive;font-weight:400}
+h2{font:400 clamp(32px,5vw,46px)/1.08 Marcellus,Georgia,serif;text-wrap:balance}
+h3{font:400 25px/1.2 Marcellus,Georgia,serif}
+section,footer{padding:clamp(56px,8vw,96px) max(5vw,20px)}
+.c{max-width:1040px;margin:auto}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--magenta);color:#fff;font:700 16px/1.2 Mulish,sans-serif;text-decoration:none;cursor:pointer}
+.b:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="cerrado">
+
+<style>
+#sobre{position:fixed;inset:0;z-index:9;background:var(--magenta);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:20px;text-align:center;transition:opacity .7s .75s,visibility 0s 1.45s}
+#sobre .firma{font-size:clamp(54px,11vw,92px);line-height:1}
+#sobre p{font-size:18px}
+.env{position:relative;width:min(88vw,520px,70vh);aspect-ratio:3/2;perspective:1100px}
+.env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.env .tapa{transform-origin:50% 0;transition:transform .7s ease-in}
+#abrir{position:absolute;left:50%;top:56%;width:92px;height:92px;margin:-46px 0 0 -46px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f6a59,#1d463a 70%);box-shadow:0 5px 0 #0f2a22,inset 0 0 0 7px #28594b,inset 0 0 0 9px #16382e;color:#fbe6eb;font:400 34px/1 "Pinyon Script",cursive;cursor:pointer;transition:opacity .25s}
+#abrir:focus-visible{outline-color:#fff}
+.abierto #sobre{opacity:0;visibility:hidden}
+.abierto .tapa{transform:rotateX(176deg)}
+.abierto #abrir{opacity:0}
+</style>
+<div id="sobre">
+  <div><div class="firma">José y Teresa</div><p id="para">Para la familia Ochoa</p></div>
+  <div class="env">
+    <svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" rx="5" fill="#e6a9ba"/><path d="M60 46h180v98H60z" fill="#fffafb"/><path d="M0 8 150 112 0 198z" fill="#f3c5d1"/><path d="M300 8 150 112 300 198z" fill="#eebaca"/><path d="M3 199 140 100q10-7 20 0l137 99z" fill="#f9dde4"/><path d="M3 199 140 100q10-7 20 0l137 99" fill="none" stroke="#dd9db0" stroke-width="1"/></svg>
+    <svg class="tapa" viewBox="0 0 300 200" aria-hidden="true"><path d="M2 2h296L160 118q-10 8-20 0z" fill="#d88da3"/><path d="M2 1h296L160 114q-10 8-20 0z" fill="#fbe6eb"/></svg>
+    <button id="abrir" aria-label="Abrir la invitación">J y T</button>
+  </div>
+  <p>Toca el sello para abrir</p>
+</div>
+
+<main id="inv">
+<style>
+#hero{padding:0;min-height:100svh;display:flex;flex-direction:column;text-align:center;background:linear-gradient(#fdf0f3,#f7cfd9 70%)}
+#hero>div{padding:clamp(34px,6vh,64px) 20px 0}
+#hero h1{font-size:clamp(66px,13vw,138px);line-height:.95;color:var(--magenta);margin:10px 0 14px}
+#hero p{font-size:18px}
+#hero .f{font:400 clamp(22px,3.4vw,30px)/1.25 Marcellus,Georgia,serif}
+#hero>svg{display:block;width:100%;flex:1 1 400px;min-height:370px;margin-top:-8px}
+.cae{animation:cae 9s linear infinite}
+@keyframes cae{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(-70px,260px) rotate(300deg);opacity:0}}
+</style>
+<section id="hero">
+  <div>
+    <p>Con la bendición de nuestras familias, nos casamos</p>
+    <h1>José y Teresa</h1>
+    <p class="f">Sábado 17 de julio de 2027<br>Loja, Ecuador</p>
+  </div>
+  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Los novios tomados de la mano bajo un árbol de arupo en flor, con las montañas detrás">
+    <defs>
+      <linearGradient id="m1" x2="0" y2="1"><stop stop-color="#e3a9bd"/><stop offset="1" stop-color="#f0c3d0"/></linearGradient>
+      <linearGradient id="m2" x2="0" y2="1"><stop stop-color="#b98aa5"/><stop offset="1" stop-color="#cfa3b6"/></linearGradient>
+      <linearGradient id="m3" x2="0" y2="1"><stop stop-color="#5f8a78"/><stop offset="1" stop-color="#3f6f5f"/></linearGradient>
+      <g id="flor"><ellipse cy="-6" rx="2.6" ry="6.5"/><ellipse cy="6" rx="2.6" ry="6.5"/><ellipse cx="-6" rx="6.5" ry="2.6"/><ellipse cx="6" rx="6.5" ry="2.6"/></g>
+      <g id="pareja">
+        <path d="M-12-92c-13 2-20 12-20 28l3 30h8l-2 34h11l5-32 5 32h11l-1-40 10-18 15-6-2-7-18 4-10-20z" fill="#1d463a"/>
+        <path d="M-12-92l5 18 6-17z" fill="#fff"/><circle cx="-7" cy="-104" r="10.5" fill="#c98d6e"/><path d="M-18-103c-2-13 5-18 13-17 7 1 9 6 8 10-6-2-9 0-13 1l-2 8z" fill="#2b1620"/>
+        <path d="M42-88c-8 1-12 8-11 17l3 13C26-38 18-18 14 0h70C78-26 66-44 58-58l2-18c0-8-7-13-18-12z" fill="#fffafb"/>
+        <path d="M58-58C66-44 78-26 84 0H56c4-20 2-40-4-58z" fill="#f0d3dc"/>
+        <path d="M36-80 14-66l2 6 22-9z" fill="#c98d6e"/><circle cx="41" cy="-99" r="10" fill="#c98d6e"/>
+        <path d="M33-105c3-10 18-11 21 0 2 8-1 14-6 17-1-7-3-12-8-15z" fill="#3a1b16"/>
+        <path d="M50-108c16 18 26 60 38 106-18-18-32-56-38-106z" fill="#fff" opacity=".65"/>
+        <g fill="#c22a6b"><circle cx="17" cy="-65" r="5"/><circle cx="11" cy="-61" r="4"/><circle cx="20" cy="-59" r="4"/></g>
+      </g>
+    </defs>
+    <path d="M0 260C110 130 190 170 270 205S420 130 520 130 680 200 780 195 920 95 1010 115 1150 180 1200 220V520H0z" fill="url(#m1)"/>
+    <path d="M0 330Q150 230 320 300T640 270Q820 190 960 280T1200 260V520H0z" fill="url(#m2)"/>
+    <path d="M0 400Q200 320 420 375T820 360Q1020 310 1200 380V520H0z" fill="url(#m3)"/>
+    <path d="M0 465Q300 405 620 435T1200 440V520H0z" fill="#1d463a"/>
+    <ellipse cx="640" cy="462" rx="290" ry="20" fill="#143429"/>
+    <path d="M478 466c14-40 20-74 12-112-8-36-46-58-78-76l8-8c34 14 60 26 76 48 2-40-4-70-22-104l10-4c20 30 30 60 32 96 22-38 58-64 104-78l4 9c-46 20-76 50-92 92-8 44 0 92 14 137-22 8-46 8-68 0z" fill="#5a3440"/>
+    <path d="M524 470c-4-50-6-84 0-116 14-46 46-78 94-104l2 4c-46 20-76 50-92 92-8 44 0 92 14 137z" fill="#3f222d"/>
+    <g id="copa"></g>
+    <use href="#pareja" x="640" y="474"/>
+    <g id="caen"></g>
+  </svg>
+</section>
+
+<style>
+#cuenta{background:var(--magenta);color:#fff;text-align:center;padding-block:clamp(40px,6vw,64px)}
+#reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:22px auto 0}
+#reloj div+div{border-left:1px solid #d177a0}
+#reloj b{display:block;font:400 clamp(40px,10vw,84px)/1 Marcellus,Georgia,serif;font-variant-numeric:tabular-nums}
+#reloj span{font-size:15px}
+#carta{background:var(--blanco);text-align:center}
+#carta p{max-width:34em;margin:20px auto 0;font-size:19px}
+</style>
+<section id="cuenta"><div class="c">
+  <h2 id="faltan">Falta cada vez menos</h2>
+  <div id="reloj"><div><b id="d">0</b><span>días</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>minutos</span></div><div><b id="s">0</b><span>segundos</span></div></div>
+</div></section>
+<section id="carta"><div class="c">
+  <h2>Queremos que estén con nosotros</h2>
+  <p>Nos conocimos en la universidad, compartiendo un paraguas en plena lluvia lojana. Siete años después queremos celebrar con las personas que nos han acompañado, y ustedes son parte de esa historia.</p>
+  <p><strong id="lugares">Reservamos 4 lugares para la familia Ochoa.</strong></p>
+</div></section>
+
+<style>
+#dia{background:var(--verde);color:#fdf0f3}
+#dia h2{text-align:center}
+#dia ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#dia li{border-top:2px solid #f2a9bf;padding:20px 16px 0 0;position:relative}
+#dia li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#f2a9bf}
+#dia time{display:block;font:400 34px/1.1 Marcellus,Georgia,serif;color:#f9c3d2;margin-bottom:6px}
+@media(max-width:640px){#dia ol{grid-template-columns:1fr;max-width:300px;margin-inline:auto}#dia li{border-top:0;border-left:2px solid #f2a9bf;padding:0 0 28px 26px}#dia li::before{top:8px;left:-8px}#dia li:last-child{padding-bottom:0}}
+#lugar{background:var(--blanco)}
+#lugar .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;margin-top:36px}
+#lugar svg{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:20px}
+#lugar p{margin:6px 0 18px}
+#lugar .cal{margin-top:40px}
+.l{color:var(--magenta);font-weight:700;display:inline-block;padding:10px 0}
+</style>
+<section id="dia"><div class="c">
+  <h2>Así será el día</h2>
+  <ol>
+    <li><time>16:00</time><h3>Ceremonia</h3>Les pedimos llegar 15 minutos antes</li>
+    <li><time>18:00</time><h3>Recepción</h3>Brindis y fotos en el jardín</li>
+    <li><time>19:30</time><h3>Cena</h3>Cocina lojana y primer baile</li>
+    <li><time>21:00</time><h3>Fiesta</h3>Hasta que el cuerpo aguante</li>
+  </ol>
+</div></section>
+<section id="lugar"><div class="c">
+  <h2>Cómo llegar</h2>
+  <div class="g">
+    <div>
+      <svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#f7cfd9"/><path d="M0 190Q120 110 240 165T480 130V260H0z" fill="#dba0b5"/><path d="M0 228h480v32H0z" fill="#1d463a"/><path d="M150 228V120l50-34 50 34v108z" fill="#fffafb"/><path d="M250 228V120l-50-34v142z" fill="#f0dbe2"/><path d="M250 228V62h58v166z" fill="#fffafb"/><path d="M284 228V62h24v166z" fill="#ead0d9"/><path d="M244 62l35-40 35 40z" fill="#a51a55"/><path d="M142 124l58-42 52 38" fill="none" stroke="#a51a55" stroke-width="7"/><path d="M279 22V6M273 11h12" stroke="#3b1329" stroke-width="2.5"/><path d="M184 228v-40a16 16 0 0 1 32 0v40z" fill="#5a3440"/><circle cx="200" cy="138" r="11" fill="#5a3440"/><path d="M269 110v-14a10 10 0 0 1 20 0v14z" fill="#5a3440"/><circle cx="279" cy="140" r="10" fill="#1d463a"/><circle cx="279" cy="140" r="7.5" fill="#fff"/><path d="M279 140v-5M279 140h4" stroke="#3b1329" stroke-width="1.6"/></svg>
+      <h3>Ceremonia, 16:00</h3><p>Iglesia de San Sebastián, centro de Loja</p>
+      <a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Iglesia+de+San+Sebasti%C3%A1n+Loja+Ecuador">Abrir en Google Maps</a>
+    </div>
+    <div>
+      <svg viewBox="0 0 480 260" aria-hidden="true"><rect width="480" height="260" fill="#5b2346"/><circle cx="392" cy="54" r="22" fill="#fbe6eb"/><path d="M0 170Q110 90 230 145T480 110V260H0z" fill="#3f1a38"/><path d="M0 222h480v38H0z" fill="#1d463a"/><path d="M120 222v-70h240v70z" fill="#fbe6eb"/><path d="M104 154l32-40h208l32 40z" fill="#a51a55"/><path d="M104 154h272l-5-7H110z" fill="#7d1241"/><g fill="#f5b25e"><path d="M140 222v-34a13 13 0 0 1 26 0v34zM186 222v-34a13 13 0 0 1 26 0v34zM268 222v-34a13 13 0 0 1 26 0v34zM314 222v-34a13 13 0 0 1 26 0v34z"/></g><path d="M226 222v-40a14 14 0 0 1 28 0v40z" fill="#5a3440"/><path d="M0 60Q120 120 240 78T480 84" fill="none" stroke="#e3a9bd" stroke-width="1.5"/><g fill="#ffd89a"><circle cx="40" cy="79" r="5"/><circle cx="90" cy="93" r="5"/><circle cx="145" cy="97" r="5"/><circle cx="200" cy="89" r="5"/><circle cx="255" cy="78" r="5"/><circle cx="312" cy="72" r="5"/></g></svg>
+      <h3>Recepción, 18:00</h3><p>Quinta Los Arupos, valle de Malacatos</p>
+      <a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Malacatos+Loja+Ecuador">Abrir en Google Maps</a>
+    </div>
+  </div>
+  <a class="l cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Jos%C3%A9+y+Teresa&dates=20270717T160000/20270718T020000&ctz=America/Guayaquil&location=Iglesia+de+San+Sebasti%C3%A1n,+Loja">Guardar la fecha en Google Calendar</a>
+</div></section>
+
+<style>
+#fotos{padding-inline:0}
+#fotos .t{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-inline:max(5vw,20px)}
+#fotos .t div{display:flex;gap:8px}
+#fotos button{width:48px;height:48px;border:0;border-radius:50%;background:var(--magenta);color:#fff;font-size:22px;cursor:pointer}
+#tira{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(5vw,20px) 16px;scroll-padding-inline:max(5vw,20px);scrollbar-width:thin}
+#tira figure{margin:0;flex:0 0 min(76vw,330px);scroll-snap-align:start;background:#fff;padding:12px 12px 16px;box-shadow:0 8px 20px #a51a5526}
+#tira svg{display:block;width:100%;height:auto}
+#tira figcaption{padding-top:12px;font:400 20px/1.25 Marcellus,Georgia,serif}
+.nota{padding:6px max(5vw,20px) 0;font-size:15px}
+</style>
+<section id="fotos">
+  <div class="t"><h2>Nuestra historia</h2><div><button id="ant" aria-label="Foto anterior">‹</button><button id="sig" aria-label="Foto siguiente">›</button></div></div>
+  <div id="tira" tabindex="0" aria-label="Galería">
+    <figure><svg viewBox="0 0 300 360" role="img" aria-label="La pareja bajo la lluvia"><rect width="300" height="360" fill="#7f9aa6"/><path d="M0 210Q80 150 160 195T300 170V360H0z" fill="#5c7a82"/><path d="M0 300h300v60H0z" fill="#33525a"/><g stroke="#c7d8de" stroke-width="2" opacity=".7"><path d="M30 30l-8 26M90 60l-8 26M150 20l-8 26M220 40l-8 26M270 90l-8 26M50 130l-8 26M262 190l-8 26M24 220l-8 26M120 40l-8 26M190 12l-8 26"/></g><use href="#pareja" transform="translate(118 330) scale(1.25)"/><path d="M148 258V128" stroke="#3b1329" stroke-width="4"/><path d="M48 168C56 108 100 90 148 90s92 18 100 78q-16-14-33 0-16-14-33 0-17-14-34 0-17-14-34 0-16-14-33 0-17-14-33 0z" fill="#c22a6b"/><path d="M148 90c48 0 92 18 100 78q-16-14-33 0-16-14-33 0c-2-40-14-66-34-78z" fill="#8f174a"/></svg><figcaption>El paraguas que lo empezó todo</figcaption></figure>
+    <figure><svg viewBox="0 0 300 360" role="img" aria-label="La pareja en un mirador al atardecer"><rect width="300" height="360" fill="#f6b08f"/><circle cx="206" cy="150" r="44" fill="#fff0d8"/><path d="M0 200Q70 130 150 180T300 150V360H0z" fill="#d0718a"/><path d="M0 255Q90 190 180 235T300 220V360H0z" fill="#8c3c68"/><path d="M0 318Q150 285 300 312V360H0z" fill="#3b1329"/><use href="#pareja" transform="translate(112 318) scale(1.2)"/></svg><figcaption>Nuestro mirador favorito</figcaption></figure>
+    <figure><svg viewBox="0 0 300 360" role="img" aria-label="Dos anillos entre flores"><rect width="300" height="360" fill="#1d463a"/><g id="ramo"></g><g fill="none" stroke-width="13"><circle cx="124" cy="206" r="52" stroke="#b98432"/><circle cx="124" cy="203" r="52" stroke="#f0c678"/><circle cx="182" cy="206" r="52" stroke="#b98432"/><circle cx="182" cy="203" r="52" stroke="#f7d89a"/><path d="M160 166a52 52 0 0 1 14 50" stroke="#f0c678"/></g><path d="M168 138l14-17 14 17-14 18z" fill="#fff"/><path d="M182 121l14 17-14 18z" fill="#cfe3ea"/></svg><figcaption>Y dijo que sí</figcaption></figure>
+    <figure><svg viewBox="0 0 300 360" role="img" aria-label="La pareja bailando bajo luces"><rect width="300" height="360" fill="#5b2346"/><ellipse cx="150" cy="322" rx="130" ry="22" fill="#7d3560"/><path d="M0 50Q80 110 150 70T300 60M0 110Q100 150 180 110T300 120" fill="none" stroke="#b9789c" stroke-width="1.5"/><g fill="#ffd89a"><circle cx="30" cy="70" r="6"/><circle cx="78" cy="84" r="6"/><circle cx="128" cy="78" r="6"/><circle cx="180" cy="61" r="6"/><circle cx="236" cy="54" r="6"/><circle cx="46" cy="127" r="6"/><circle cx="104" cy="133" r="6"/><circle cx="166" cy="116" r="6"/><circle cx="226" cy="106" r="6"/><circle cx="276" cy="113" r="6"/></g><use href="#pareja" transform="translate(112 322) scale(1.35)"/></svg><figcaption>Nos vemos en la pista</figcaption></figure>
+  </div>
+  <p class="nota">En la invitación real, aquí van las fotos de los novios.</p>
+</section>
+
+<style>
+#info{background:var(--blanco)}
+#info .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px 64px}
+#info p{margin-top:14px}
+#tonos{display:flex;gap:10px;margin-top:18px}#tonos i{width:46px;height:46px;border-radius:50%}
+#si{background:var(--rosa)}
+#si .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 64px;align-items:start}
+#si p{margin-top:14px}
+form{display:grid;gap:18px}
+label,legend{font-weight:700;display:block;padding:0;margin-bottom:6px}
+input[type=text],select{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #b98aa5;border-radius:10px;background:#fff;color:var(--tinta);font:16px Mulish,sans-serif}
+fieldset{border:0;margin:0;padding:0}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r label{position:relative;margin:0}
+.r input{position:absolute;opacity:0;inset:0}
+.r span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px;border:1.5px solid #b98aa5;border-radius:10px;background:#fff;font-weight:600;cursor:pointer}
+.r input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}
+.r input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+#msj{font-size:15px;margin:0}
+footer{background:var(--verde);color:#fdf0f3;text-align:center}
+footer .firma{font-size:64px;line-height:1.1}
+footer small{display:block;max-width:44em;margin:26px auto 0;font-size:14px;color:#dcc9d0}
+</style>
+<section id="info"><div class="c g">
+  <div><h2>Vestimenta</h2><p>Formal. Nos encantaría verlos en tonos del campo y del arupo. El blanco queda reservado para la novia.</p><div id="tonos" aria-hidden="true"><i style="background:#1d463a"></i><i style="background:#7c9c86"></i><i style="background:#d88da3"></i><i style="background:#a51a55"></i><i style="background:#5b2346"></i></div></div>
+  <div><h2>Regalos</h2><p>Su compañía es lo más importante. Si desean tener un detalle con nosotros, habrá un buzón para sobres en la recepción.</p></div>
+</div></section>
+<section id="si"><div class="c g">
+  <div><h2>¿Nos acompañan?</h2><p>Confirmen hasta el 17 de junio de 2027. Al terminar se abre WhatsApp con el mensaje listo para enviar.</p></div>
+  <form id="rsvp">
+    <div><label for="nombre">Nombre y apellido</label><input id="nombre" type="text" autocomplete="name" required></div>
+    <fieldset><legend>Asistencia</legend><div class="r"><label><input type="radio" name="va" id="va-si" value="si" checked><span>Sí, ahí estaremos</span></label><label><input type="radio" name="va" id="va-no" value="no"><span>No podremos ir</span></label></div></fieldset>
+    <div id="cuantos"><label for="personas">¿Cuántas personas?</label><select id="personas"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></div>
+    <div><label for="extra">Alergias o una canción que no puede faltar</label><input id="extra" type="text" placeholder="Opcional"></div>
+    <a class="b" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Confirmar por WhatsApp</a>
+    <p id="msj" role="status"></p>
+  </form>
+</div></section>
+<footer><div class="firma">José y Teresa</div><p>17 de julio de 2027</p><small>Invitación de muestra. Los novios, la familia invitada, la historia y la quinta son inventados, y las confirmaciones no llegan a nadie: WhatsApp te deja elegir a quién enviar el mensaje.</small><p style="margin-top:28px"><a class="b" href="../">Quiero una invitación así</a></p></footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body;
+// Datos que cambian en cada boda
+const FECHA=new Date('2027-07-17T16:00:00-05:00'),TELEFONO='',NOVIOS='José y Teresa';
+
+// Enlace personal de cada invitado: ?para=familia%20Ochoa&lugares=4
+const Q=new URLSearchParams(location.search),PARA=(Q.get('para')||'la familia Ochoa').slice(0,60),N=Math.min(12,Math.max(1,parseInt(Q.get('lugares'))||4));
+$('para').textContent='Para '+PARA;
+$('lugares').textContent=(N===1?'Reservamos 1 lugar para ':`Reservamos ${N} lugares para `)+PARA+'.';
+$('personas').innerHTML=Array.from({length:N},(_,i)=>`<option${i===N-1?' selected':''}>${i+1}</option>`).join('');
+
+$('inv').inert=true;
+$('abrir').onclick=()=>{B.classList.add('abierto');B.classList.remove('cerrado');$('inv').inert=false;scrollTo(0,0)};
+
+let z=7;const R=()=>(z=(z*16807)%2147483647)/2147483647;
+const flor=(x,y,e,c)=>`<use href="#flor" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(R()*90)|0}) scale(${e.toFixed(2)})" fill="${c}"/>`;
+const L=[[330,262,66],[405,205,82],[500,150,92],[610,165,88],[700,225,72],[560,225,66],[455,262,50],[645,275,42]];
+let t=L.map(([x,y,r])=>`<circle cx="${x+6}" cy="${y+10}" r="${r*.86}" fill="#a8376a"/>`).join('')+L.map(([x,y,r])=>`<circle cx="${x-5}" cy="${y-6}" r="${r*.78}" fill="#cf5b88"/>`).join('');
+for(const [x,y,r] of L)for(let i=0;i<r*1.05;i++){const a=R()*6.283,q=Math.sqrt(R())*r*1.04,dx=Math.cos(a)*q,dy=Math.sin(a)*q,k=(dx+dy*1.6)/r+R()*.7-.35;t+=flor(x+dx,y+dy,.9+R()*.6,k>.6?'#b8427a':k>0?'#dd6f98':k>-.7?'#ee97b4':'#fbc9d7')}
+for(let i=0;i<46;i++)t+=`<ellipse cx="${330+R()*440}" cy="${452+R()*32}" rx="5" ry="2" fill="${R()>.5?'#ee97b4':'#dd6f98'}"/>`;
+$('copa').innerHTML=t;
+$('caen').innerHTML=[360,430,520,610,680,740].map((x,i)=>`<g class="cae" style="animation-delay:${-i*1.6}s;transform-box:fill-box"><ellipse cx="${x}" cy="${215+i%3*26}" rx="6" ry="2.6" fill="#f7b3c7"/></g>`).join('');
+let f='';for(let i=0;i<150;i++){const a=R()*6.283,q=95+R()*85;f+=flor(152+Math.cos(a)*q*.95,200+Math.sin(a)*q*1.1,1.6+R()*1.2,['#b8427a','#dd6f98','#ee97b4','#fbc9d7'][(R()*4)|0])}
+$('ramo').innerHTML=f;
+
+const tic=()=>{const r=Math.max(0,FECHA-Date.now())/1e3|0;$('d').textContent=r/86400|0;$('h').textContent=(r%86400)/3600|0;$('m').textContent=(r%3600)/60|0;$('s').textContent=r%60;if(!r)$('faltan').textContent='¡Llegó el día!'};
+tic();setInterval(tic,1000);
+
+const T=$('tira'),ve=n=>T.scrollBy({left:n*(T.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('ant').onclick=()=>ve(-1);$('sig').onclick=()=>ve(1);
+T.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ve(e.key==='ArrowLeft'?-1:1)}};
+
+const arma=()=>{const si=$('va-si').checked,n=$('nombre').value.trim(),p=$('personas').value,x=$('extra').value.trim();
+$('cuantos').hidden=!si;
+const m=`Hola, soy ${n||'(nombre)'}. `+(si?`Confirmo nuestra asistencia a la boda de ${NOVIOS}. Iremos ${p} ${p==='1'?'persona':'personas'}.`:`Lamentablemente no podremos ir a la boda de ${NOVIOS}. ¡Les deseamos lo mejor!`)+(x?` Nota: ${x}`:'');
+$('wa').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(m)}`};
+$('rsvp').addEventListener('input',()=>{arma();$('msj').textContent=''});$('rsvp').addEventListener('change',arma);
+$('rsvp').onsubmit=e=>{e.preventDefault();$('wa').click()};
+$('wa').onclick=e=>{arma();if(!$('nombre').value.trim()){e.preventDefault();$('msj').textContent='Escribe tu nombre para continuar.';$('nombre').focus()}else $('msj').textContent='Envía el mensaje en WhatsApp para completar la confirmación.'};
+arma();
+}
+</script>
+</body>
+</html>

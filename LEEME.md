@@ -9,6 +9,8 @@ index.html            → toda la página
 css/estilos.css       → colores, tipografías y diseño
 js/main.js            → menú, enlaces y formulario de WhatsApp
 js/capas.js           → animación de la portada (la pieza por capas y el espiral del logo)
+invitaciones/         → venta de invitaciones digitales (precios en index.html)
+invitaciones/muestra-boda/ → invitación de muestra; acepta ?para=familia%20Ochoa&lugares=4
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
 assets/capas/         → separadores por capas de "Lo que hacemos"

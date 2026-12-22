@@ -1,0 +1,44 @@
+/* Invitaciones digitales: usa colores, letras y botones de ../css/estilos.css */
+.inv-barra { background: var(--beige); }
+.inv-barra .contenedor { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+.inv-barra .marca__oscura, .inv-barra .marca img { display: block; }
+.inv-barra__precio { font-weight: 800; color: var(--gris-fuerte); padding: 12px 0; }
+
+.inv-portada { background: var(--beige); overflow: clip; }
+.inv-portada .contenedor { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; padding-block: 40px 0; }
+.inv-portada h1 { font-size: clamp(80px, 9.4vw, 148px); margin-bottom: 28px; }
+.inv-portada__texto { padding-bottom: 72px; }
+.inv-portada__texto p { font-size: 20px; max-width: 34ch; margin-bottom: 28px; }
+.inv-portada .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.inv-linea { border-color: var(--morado-fuerte); color: var(--morado-fuerte); }
+.inv-linea:hover { background: var(--beige-claro); }
+.inv-telefonos { display: flex; justify-content: center; align-items: flex-start; height: 560px; }
+.inv-telefonos img { width: 270px; height: auto; border: 7px solid var(--gris-noche); border-radius: 34px; }
+.inv-telefonos img + img { margin: 64px 0 0 -70px; }
+
+.seccion h2 { margin-bottom: clamp(32px, 4vw, 52px); }
+.inv-incluye ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 44px 72px; }
+.inv-incluye h3, .inv-precios h3 { margin-bottom: 14px; }
+.inv-incluye p { margin: 0; max-width: 46ch; }
+
+.inv-precios { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.inv-precios article { background: var(--beige-papel); border-radius: var(--radio-lg); padding: 36px; display: flex; flex-direction: column; align-items: flex-start; }
+.inv-precios .boton { margin-top: auto; }
+.inv-precio { font: 700 116px/.6 var(--display); color: var(--morado-fuerte); margin: 16px 0 20px; }
+.inv-recuerdos { margin: 32px 0 0; max-width: 68ch; font-size: 18px; }
+.inv-recuerdos a { color: var(--morado-fuerte); font-weight: 800; }
+
+@media (max-width: 860px) {
+  .inv-portada .contenedor { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 20px; }
+  .inv-portada h1 { font-size: clamp(68px, 20vw, 120px); }
+  .inv-portada__texto { padding-bottom: 24px; }
+  .inv-portada__texto p { font-size: 18px; }
+  .inv-portada .boton { width: 100%; }
+  .inv-telefonos { height: 380px; }
+  .inv-telefonos img { width: 200px; border-width: 5px; border-radius: 26px; }
+  .inv-telefonos img + img { margin: 44px 0 0 -46px; }
+  .inv-incluye ul, .inv-precios { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .inv-precios { gap: 16px; }
+  .inv-precios article { padding: 28px 22px; }
+  .inv-precios .boton { width: 100%; }
+}
