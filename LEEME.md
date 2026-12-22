@@ -9,7 +9,6 @@ index.html            → toda la página
 css/estilos.css       → colores, tipografías y diseño
 js/main.js            → menú, enlaces y formulario de WhatsApp
 js/capas.js           → animación de la portada (la pieza por capas y el espiral del logo)
-fotos/, js/galeria.js → tus fotos y la lista de la galería anterior; la página ya no las usa
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
 assets/og-imagen.png  → imagen que aparece al compartir el link por WhatsApp/Facebook
