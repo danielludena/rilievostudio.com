@@ -12,6 +12,12 @@
     return "https://wa.me/" + WHATSAPP + (texto ? "?text=" + encodeURIComponent(texto) : "");
   }
 
+  var pausa = document.querySelector(".cinta__pausa");
+  pausa.addEventListener("click", function () {
+    var quieta = pausa.parentNode.classList.toggle("quieta");
+    pausa.setAttribute("aria-pressed", quieta);
+  });
+
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.href = enlaceWhatsApp(a.getAttribute("data-wa"));
     a.target = "_blank";
@@ -23,14 +29,9 @@
     a.rel = "noopener";
   });
 
-  // ---- Encabezado: borde al bajar y menú del celular ----
-  var encabezado = document.querySelector(".encabezado");
+  // ---- Menú del celular (el color del encabezado lo maneja js/capas.js) ----
   var menu = document.getElementById("menu");
   var botonMenu = document.querySelector(".menu-boton");
-  var portada = document.querySelector(".portada");
-  function alBajar() { encabezado.classList.toggle("sobre-claro", window.scrollY > portada.offsetHeight - window.innerHeight + 24); }
-  window.addEventListener("scroll", alBajar, { passive: true });
-  alBajar();
 
   function cerrarMenu() {
     menu.classList.remove("abierto");
@@ -95,7 +96,7 @@
       flotante.classList.toggle("oculto", tapan.size > 0);
     }, { threshold: 0.2 });
     vigilar.observe(form);
-    vigilar.observe(document.querySelector(".portada .boton"));
+    vigilar.observe(document.querySelector(".portada .acciones"));
     vigilar.observe(document.querySelector(".cierre .boton"));
   }
 

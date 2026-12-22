@@ -7,12 +7,9 @@ Web estática (HTML, CSS y JavaScript, sin servidor ni base de datos). Funciona 
 ```
 index.html            → toda la página
 css/estilos.css       → colores, tipografías y diseño
-js/main.js            → menú y formulario de WhatsApp
-js/escena3d.js        → dibujo 3D: materiales, luces y cámara
-js/animaciones.js     → qué hace cada figura (tiempos, giros y scroll)
-assets/3d/            → figuras 3D (.js) y su imagen fija de respaldo (.webp)
-assets/vendor/        → three.js 0.170, la librería 3D (licencia MIT)
-herramientas/modelos.py → programa que esculpe las figuras y genera assets/3d/*.js
+js/main.js            → menú, enlaces y formulario de WhatsApp
+js/capas.js           → animación de la portada (la pieza por capas y el espiral del logo)
+fotos/, js/galeria.js → tus fotos y la lista de la galería anterior; la página ya no las usa
 assets/fonts/         → Dongle (títulos) y Nunito (textos), ya optimizadas para web
 assets/logos/         → logos en SVG (gris, beige, redondo y espiral)
 assets/og-imagen.png  → imagen que aparece al compartir el link por WhatsApp/Facebook
@@ -49,15 +46,10 @@ y entra a http://localhost:8000
 
 > Si tu dominio no es `rilievostudio.com`, cámbialo en el archivo `CNAME` y en las etiquetas `canonical`, `og:image`, `og:url` y el bloque `ld+json` al inicio de `index.html` (busca "rilievostudio.com").
 
-## Figuras 3D
+## Cambiar textos frecuentes
 
-La página no usa fotos: el perrito, el astronauta y el cactus son modelos 3D originales que se dibujan en vivo.
-
-- Colores y formas: `herramientas/modelos.py`. Después de cambiarlo, ejecuta `python3 herramientas/modelos.py assets/3d`.
-- Duración y giro de cada animación: `ESCENAS` en `js/animaciones.js`.
-- Si el equipo no puede mostrar 3D, aparece la imagen `.webp` de la misma figura.
-
-> `fotos/` y `js/galeria.js` quedaron de la versión anterior y la página ya no los usa.
+- Tiempo de entrega ("5 a 12 días"): está en la portada, en la cinta y en la descripción al inicio de `index.html`.
+- Lo que hacemos: cada servicio es un `<li>` dentro de `<ul class="servicios">` en `index.html`.
 
 > La carpeta `_version-anterior/` guarda la página de antes del rediseño (dic 2026). No hace falta subirla a GitHub.
 
